@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brandaholic Checklist</title>
+<meta name="theme-color" content="#1d1b19">
+<meta name="description" content="Brandaholic store open and closing checklist">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Brandaholic">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+<!-- ===== SPLASH ===== -->
+<div id="splash">
+  <div class="splash-word" id="splashWord"></div>
+  <div class="splash-sub">STORE CHECKLIST</div>
+</div>
+
+<!-- ===== LOGIN ===== -->
+<section id="loginView" class="view hidden">
+  <div class="login-box">
+    <div class="brand">BRANDAHOLIC</div>
+    <div class="brand-sub">Store Checklist</div>
+    <label>Your name</label>
+    <select id="loginName"><option value="">Loading…</option></select>
+    <label>PIN</label>
+    <input id="loginPin" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" placeholder="Enter PIN">
+    <button id="loginBtn" class="btn gold">Log in</button>
+    <div id="loginMsg" class="msg"></div>
+    <button id="installBtn" class="btn ghost hidden">⬇ Install app</button>
+    <div id="iosHint" class="hint hidden">iPhone: tap <b>Share</b> → <b>Add to Home Screen</b> to install.</div>
+  </div>
+</section>
+
+<!-- ===== MAIN ===== -->
+<section id="mainView" class="view hidden">
+  <header class="top">
+    <div>
+      <div class="top-brand">BRANDAHOLIC</div>
+      <div class="top-sub" id="topSub"></div>
+    </div>
+    <div class="top-actions">
+      <button id="refreshBtn" class="icon-btn" title="Refresh">⟳</button>
+      <button id="menuBtn" class="icon-btn" title="Menu">☰</button>
+    </div>
+  </header>
+  <div id="menu" class="menu hidden">
+    <button id="menuInstall" class="hidden">⬇ Install app</button>
+    <button id="menuPin">🔑 Change PIN</button>
+    <button id="menuLogout">⎋ Log out</button>
+  </div>
+
+  <nav class="tabs" id="roleTabs">
+    <button data-view="mine" class="active">My tasks</button>
+    <button data-view="admin" id="adminTabBtn" class="hidden">All staff</button>
+  </nav>
+
+  <!-- My tasks -->
+  <div id="mineView">
+    <div class="seg" id="sectionSeg">
+      <button data-sec="Open" class="active">Store Open</button>
+      <button data-sec="Close">Store Closing</button>
+    </div>
+    <div id="mineProgress" class="progress"></div>
+    <div id="mineList" class="list"></div>
+  </div>
+
+  <!-- Admin -->
+  <div id="adminView" class="hidden">
+    <div class="admin-bar">
+      <input type="date" id="adminDate">
+      <button id="adminToday" class="btn small ghost">Today</button>
+    </div>
+    <div id="adminSummary" class="summary"></div>
+    <div id="adminStaff" class="staff-table"></div>
+    <div class="seg" id="adminSeg">
+      <button data-sec="All" class="active">All</button>
+      <button data-sec="Open">Open</button>
+      <button data-sec="Close">Closing</button>
+    </div>
+    <div id="adminFilterNote" class="filter-note hidden"></div>
+    <div id="adminList" class="list"></div>
+  </div>
+</section>
+
+<!-- ===== CHANGE PIN ===== -->
+<div id="pinModal" class="modal hidden">
+  <div class="modal-box">
+    <h3>Change PIN</h3>
+    <label>Old PIN</label>
+    <input id="oldPin" type="password" inputmode="numeric" maxlength="6">
+    <label>New PIN (4–6 digits)</label>
+    <input id="newPin" type="password" inputmode="numeric" maxlength="6">
+    <label>Confirm new PIN</label>
+    <input id="newPin2" type="password" inputmode="numeric" maxlength="6">
+    <div id="pinMsg" class="msg"></div>
+    <div class="row">
+      <button id="pinCancel" class="btn ghost">Cancel</button>
+      <button id="pinSave" class="btn gold">Save PIN</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PHOTO VIEWER ===== -->
+<div id="viewer" class="viewer hidden"><img id="viewerImg" alt=""><div id="viewerCap"></div></div>
+
+<!-- ===== BUSY / TOAST ===== -->
+<div id="busy" class="busy hidden"><div class="spinner"></div><div id="busyText">Please wait…</div></div>
+<div id="toast" class="toast hidden"></div>
+
+<input type="file" id="camera" accept="image/*" capture="environment" class="hidden">
+
+<script src="app.js?v=3"></script>
+</body>
+</html>
