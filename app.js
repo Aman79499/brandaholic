@@ -5,7 +5,7 @@
  *****************************************************************/
 
 // ===================== CONFIG =====================
-const API_URL = 'PASTE_YOUR_WEB_APP_EXEC_URL_HERE';   // <-- your Apps Script /exec link
+const API_URL = 'https://script.google.com/macros/s/AKfycbzYBZjJxMlBwktgEW1mnYmgn2af7Eu6eSDoR-pEv8VP42Vpj9IMkLI5Y_vFs0hKJmto/exec';   // <-- your Apps Script /exec link
 const SESSION_HOURS = 6;
 // =================== CONFIG END ===================
 
